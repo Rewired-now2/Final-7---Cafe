@@ -27,8 +27,7 @@ func TestCafeWhenOk(t *testing.T) {
 		handler.ServeHTTP(response, req)
 
 		assert.Equal(t, http.StatusOK, response.Code)
-		// пока сравнивать не будем, а просто выведем ответы
-		// удалите потом этот вывод
+
 		fmt.Println(response.Body.String())
 	}
 }
@@ -92,7 +91,6 @@ func TestCafeCount(t *testing.T) {
 		assert.Equal(t, tt.want, len(cafes))
 	}
 }
-
 func TestCafeSearch(t *testing.T) {
 	handler := http.HandlerFunc(mainHandle)
 	city := "moscow"
@@ -138,10 +136,4 @@ func TestCafeSearch(t *testing.T) {
 			)
 		}
 	}
-}
-func min(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
 }
